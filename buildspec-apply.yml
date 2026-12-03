@@ -4,8 +4,6 @@ version: 0.2
 phases:
   install:
     commands:
-      - apt-get update
-      - apt-get install -y unzip curl
       - curl -fsSLo terraform.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
       - unzip terraform.zip
       - mv terraform /usr/local/bin/
@@ -15,4 +13,3 @@ phases:
     commands:
       - terraform init -input=false
       - terraform apply -input=false -auto-approve "$CODEBUILD_SRC_DIR_PlanArtifact/tfplan"
-
