@@ -1,5 +1,7 @@
+
 terraform {
-  required_version = ">= 1.10.0"
+  required_version = ">= 1.5.0"
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -18,32 +20,24 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
 
   tags = {
-    Name = "${var.project_name}-vpc"
+    Name = "Nuray-Terraform-VPC"
   }
 }
 
 resource "aws_subnet" "main" {
   vpc_id            = aws_vpc.main.id
   cidr_block        = var.subnet_cidr
-  availability_zone = "${var.aws_region}a"
+  map_public_ip_on_launch = false
 
   tags = {
-    Name = "${var.project_name}-subnet"
+    Name = "Nuray-Terraform-Subnet"
   }
 }
 
 resource "aws_security_group" "main" {
-  name        = "${var.project_name}-sg"
-  description = "Lab 5 security group"
+  name        = "nuray-terraform-sg"
+  description = "Terraform Security Group"
   vpc_id      = aws_vpc.main.id
-
-  ingress {
-    description = "HTTPS"
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = [var.vpc_cidr]
-  }
 
   egress {
     from_port   = 0
@@ -53,6 +47,6 @@ resource "aws_security_group" "main" {
   }
 
   tags = {
-    Name = "${var.project_name}-sg"
+    Name = "Nuray-Terraform-SG"
   }
-}        
+}
