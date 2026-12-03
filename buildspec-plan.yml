@@ -6,9 +6,8 @@ phases:
     commands:
       - curl -fsSLo terraform.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
       - unzip terraform.zip
-      - mv terraform /usr/local/bin/
+      - mv terraform /usr/local/bin/terraform
       - terraform version
-
   build:
     commands:
       - terraform init -input=false
@@ -17,4 +16,4 @@ phases:
 
 artifacts:
   files:
-    - tfplan
+    - "tfplan"
