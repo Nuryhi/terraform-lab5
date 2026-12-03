@@ -1,17 +1,18 @@
-version: 0.2
 
-env:
-  variables:
-    TF_VERSION: "1.10.5"
+version: 0.2
 
 phases:
   install:
     commands:
-      - curl -sSLo /tmp/terraform.zip https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_linux_amd64.zip
-      - unzip -o /tmp/terraform.zip -d /usr/local/bin/
+      - apt-get update
+      - apt-get install -y unzip curl
+      - curl -fsSLo terraform.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
+      - unzip terraform.zip
+      - mv terraform /usr/local/bin/
       - terraform version
+
   build:
     commands:
       - terraform init -input=false
-      - terraform apply -auto-approve -input=false
-      - terraform output
+      - terraform apply -input=false -auto-approve "$CODEBUILD_SRC_DIR_PlanArtifact/tfplan"
+
