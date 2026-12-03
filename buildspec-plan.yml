@@ -4,8 +4,6 @@ version: 0.2
 phases:
   install:
     commands:
-      - apt-get update
-      - apt-get install -y unzip curl
       - curl -fsSLo terraform.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
       - unzip terraform.zip
       - mv terraform /usr/local/bin/
